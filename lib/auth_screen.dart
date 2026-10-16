@@ -195,29 +195,37 @@ class _AuthScreenState extends State<AuthScreen> {
 
   Widget _buildLogo() {
     return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Colors.white.withOpacity(0.2),
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.account_balance),
-        ),
-        const SizedBox(height: 20),
-        const Text(
-          'Kompanion Bank',
-          style: TextStyle(
+          child: const Icon(
+            Icons.account_balance,
             color: Colors.white,
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.5,
+            size: 32,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 16),
+        const Text(
+          'Kompanion Bank',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.2,
+          ),
+        ),
+        const SizedBox(height: 6),
         Text(
           isLogin ? 'Welcome Back' : 'Create your account',
-          style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 16),
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 15),
         ),
       ],
     );
@@ -266,6 +274,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   return null;
                 },
               ),
+              const SizedBox(height: 16),
             ],
 
             //Email field
@@ -297,7 +306,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   return 'Please enter your password';
                 }
                 if (value.length < 6) {
-                  return 'Password must be at least 6 characters';
+                  return 'Min 6 characters required';
                 }
                 return null;
               },
@@ -307,7 +316,7 @@ class _AuthScreenState extends State<AuthScreen> {
             if (isLogin) ...[
               const SizedBox(height: 8),
               Align(
-                alignment: Alignment.centerRight,
+                alignment: Alignment.centerLeft,
                 child: TextButton(
                   onPressed: _resetPassword,
                   child: const Text(
@@ -429,8 +438,9 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Widget _buildToggleAuthMode() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
           isLogin ? "Don't have an account? " : "Already have an account? ",

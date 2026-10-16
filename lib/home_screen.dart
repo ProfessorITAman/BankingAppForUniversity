@@ -165,7 +165,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
 // 4 Page content
 class _HomePageContent extends StatelessWidget {
-  const _HomePageContent({super.key});
+  const _HomePageContent();
 
   @override
   Widget build(BuildContext context) {
