@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 const Color primaryblue = Color(0xFF0F172A);
 const Color secondaryblue = Color(0xFF2563EB);
@@ -88,10 +89,29 @@ class _AuthScreenState extends State<AuthScreen> {
               email: _emailController.text.trim(),
               password: _passwordController.text,
             );
+
         // Update the display name
         await userCredential.user?.updateDisplayName(
           _nameController.text.trim(),
         );
+
+        //Save user details to Firestore
+        if (userCredential.user != null) {
+          //Get a reference to the "users" collection
+          final userRef = FirebaseFirestore.instance
+              .collection('users')
+              .doc(userCredential.user!.uid);
+
+          //Data to save for the new user
+          await userRef.set({
+            'uid': userCredential.user!.uid,
+            'email': _emailController.text.trim(),
+            'name': _nameController.text.trim(),
+            'account_balance': 0.0, //Default initial balance
+            'card_number_suffix': '1234',
+          });
+        }
+
         _showSuccessSnackbar('Sign up successful! Please log in.');
       }
     } on FirebaseAuthException catch (e) {
@@ -195,29 +215,37 @@ class _AuthScreenState extends State<AuthScreen> {
 
   Widget _buildLogo() {
     return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Colors.white.withOpacity(0.2),
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.account_balance),
-        ),
-        const SizedBox(height: 20),
-        const Text(
-          'Kompanion Bank',
-          style: TextStyle(
+          child: const Icon(
+            Icons.account_balance,
             color: Colors.white,
-            fontSize: 32,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 1.5,
+            size: 32,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 16),
+        const Text(
+          'Kompanion Bank',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.2,
+          ),
+        ),
+        const SizedBox(height: 6),
         Text(
           isLogin ? 'Welcome Back' : 'Create your account',
-          style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 16),
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.white.withOpacity(0.9), fontSize: 15),
         ),
       ],
     );
@@ -297,7 +325,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   return 'Please enter your password';
                 }
                 if (value.length < 6) {
-                  return 'Password must be at least 6 characters';
+                  return 'Min 6 characters required';
                 }
                 return null;
               },
@@ -429,15 +457,23 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Widget _buildToggleAuthMode() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 0,
+      runSpacing: 0,
       children: [
         Text(
-          isLogin ? "Don't have an account? " : "Already have an account? ",
+          isLogin ? "Don't have an account?" : "Already have an account?",
           style: TextStyle(color: Colors.grey[700]),
         ),
         TextButton(
           onPressed: _toggleAuthMode,
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            minimumSize: Size.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
           child: Text(
             isLogin ? 'Sign Up' : 'Sign In',
             style: const TextStyle(
