@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "19600822988",
+    "project_id": "kompanionbank-8b9de",
+    "storage_bucket": "kompanionbank-8b9de.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:19600822988:android:e817e6fc223f181e90a869",
+        "android_client_info": {
+          "package_name": "com.example.flutte_bank_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtmwsYN_YEJv2pVr7NYWinQ2dSl3g55SM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
