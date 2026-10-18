@@ -295,6 +295,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 },
               ),
             ],
+            const SizedBox(height: 16),
 
             //Email field
             _buildTextField(
