@@ -41,6 +41,7 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   void _showErrorDialog(String message) {
+    if (!mounted) return;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
