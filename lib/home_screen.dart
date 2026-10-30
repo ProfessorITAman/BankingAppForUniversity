@@ -564,7 +564,7 @@ class TransactionHistorySection extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         child: Column(
           children: [
-            _buildSectionHeader(),
+            _buildSectionHeader(context),
             const SizedBox(height: 10),
             Column(
               children: List.generate(5, (index) => const TransactionRow()),
@@ -577,7 +577,7 @@ class TransactionHistorySection extends StatelessWidget {
 }
 
 // Section header with title and "See All" button
-Widget _buildSectionHeader() {
+Widget _buildSectionHeader(BuildContext context) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
@@ -591,6 +591,7 @@ Widget _buildSectionHeader() {
       ),
       TextButton(
         onPressed: () {
+          Navigator.pushNamed(context, '/transactions');
           print('See All tapped');
         },
         child: const Text(
