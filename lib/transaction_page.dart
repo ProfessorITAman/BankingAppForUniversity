@@ -18,7 +18,7 @@ class _TransactionPageState extends State<TranscationPage> {
 
   Stream<QuerySnapshot> _getTransactionStream(String userId) {
     Query query = FirebaseFirestore.instance
-        .collection('transactions')
+        .collection('transaction')
         .where('userId', isEqualTo: userId);
 
     //Apply filter if not 'all'
@@ -243,20 +243,18 @@ class TransactionCard extends StatelessWidget {
     final icon = isDebit ? Icons.arrow_upward : Icons.arrow_downward;
     final iconColor = isDebit ? Colors.red : Colors.green;
     final amountText = '${isDebit ? '-' : '+'}\$${amount.toStringAsFixed(2)}';
-    final anountColor = isDebit ? Colors.red : Colors.green;
+    final amountColor = isDebit ? Colors.red : Colors.green;
 
-    String formattedDate = 'Uknown date';
+    String formattedDate = 'Unknown date';
     if (timestamp != null) {
       final date = timestamp!.toDate();
-      formattedDate = DateFormat('MMM dd, yyyy . hh:mm a').format(date);
+      formattedDate = DateFormat('MMM dd, yyyy • hh:mm a').format(date);
     }
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       elevation: 2,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.circular(15),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       child: InkWell(
         onTap: () {
           _showTransactionDetails(context);
@@ -323,7 +321,7 @@ class TransactionCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: anountColor,
+                      color: amountColor,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -507,7 +505,7 @@ class TransactionCard extends StatelessWidget {
                       const Divider(height: 24),
                       _buildDetailRow(
                         'Transaction ID',
-                        transactionId.substring(0, 1) + '...',
+                        transactionId.substring(0, 16) + '...',
                         Icons.tag,
                       ),
                     ],

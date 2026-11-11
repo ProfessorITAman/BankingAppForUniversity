@@ -555,8 +555,22 @@ class ActionButton extends StatelessWidget {
 class TransactionHistorySection extends StatelessWidget {
   const TransactionHistorySection({super.key});
 
+  Stream<QuerySnapshot> _getTransactionStream(String userId) {
+    return FirebaseFirestore.instance
+        .collection('transaction')
+        .where('userId', isEqualTo: userId)
+        .limit(5)
+        .snapshots();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user == null) {
+      return SizedBox.shrink();
+    }
+
     return Container(
       color: Colors.white,
       margin: const EdgeInsets.only(top: 4),
@@ -566,8 +580,83 @@ class TransactionHistorySection extends StatelessWidget {
           children: [
             _buildSectionHeader(context),
             const SizedBox(height: 10),
-            Column(
-              children: List.generate(5, (index) => const TransactionRow()),
+            StreamBuilder<QuerySnapshot>(
+              stream: _getTransactionStream(user.uid),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Column(
+                    children: List.generate(
+                      3,
+                      (index) => const _TransactionRowSkeleton(),
+                    ),
+                  );
+                }
+
+                if (snapshot.hasError) {
+                  print('Transaction error: ${snapshot.error}');
+                  return Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.error_outline,
+                          color: Colors.red[300],
+                          size: 40,
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'Error loading transactions',
+                          style: TextStyle(color: Colors.grey[600]),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          '${snapshot.error}',
+                          style: TextStyle(
+                            color: Colors.grey[500],
+                            fontSize: 12,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                  return Padding(
+                    padding: const EdgeInsets.all(30),
+                    child: Column(
+                      children: [
+                        Icon(
+                          Icons.receipt_long_outlined,
+                          size: 50,
+                          color: Colors.grey[400],
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'No transactions yet',
+                          style: TextStyle(
+                            color: Colors.grey[500],
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                final transactions = snapshot.data!.docs;
+                return Column(
+                  children: transactions.take((5)).map((doc) {
+                    final data = doc.data() as Map<String, dynamic>;
+                    return TransactionRow(
+                      type: data['type'] ?? 'debit',
+                      description: data['description'] ?? 'Transaction',
+                      category: data['category'] ?? 'General',
+                      amount: (data['amount'] ?? 0.0).toDouble(),
+                      timestamp: data['timestamp'] as Timestamp?,
+                    );
+                  }).toList(),
+                );
+              },
             ),
           ],
         ),
@@ -607,9 +696,92 @@ Widget _buildSectionHeader(BuildContext context) {
   );
 }
 
-// Single transaction row with loading skeleton effect
+//Transaction row with real data
 class TransactionRow extends StatelessWidget {
-  const TransactionRow({super.key});
+  final String type;
+  final String description;
+  final String category;
+  final double amount;
+  final Timestamp? timestamp;
+
+  const TransactionRow({
+    super.key,
+    required this.type,
+    required this.description,
+    required this.category,
+    required this.amount,
+    this.timestamp,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDebit = type == 'debit';
+    final icon = isDebit ? Icons.arrow_upward : Icons.arrow_downward;
+    final iconColor = isDebit ? Colors.red : Colors.green;
+    final amountText = '${isDebit ? '-' : '+'}\$${amount.toStringAsFixed(2)}';
+    final amountColor = isDebit ? Colors.red : Colors.green;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        children: [
+          _buildicon(icon, iconColor),
+          const SizedBox(width: 15),
+          _buildDetails(description, category),
+          Text(
+            amountText,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: amountColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildicon(IconData icon, Color color) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withOpacity(0.3), width: 1),
+      ),
+      child: Icon(icon, color: color, size: 24),
+    );
+  }
+
+  Widget _buildDetails(String title, String subtitle) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Colors.black87,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// Single transaction row with loading skeleton effect
+class _TransactionRowSkeleton extends StatelessWidget {
+  const _TransactionRowSkeleton();
 
   @override
   Widget build(BuildContext context) {

@@ -671,7 +671,7 @@ class _PaymentConfirmationScreen extends State<PaymentConfirmationScreen> {
 
     //Sender's transaction record
     batch.set(
-      firestore.collection('transaction').doc(TransactionId + ' sender'),
+      firestore.collection('transaction').doc('${TransactionId}_sender'),
       {
         'userId': senderUserId,
         'type': 'debit',
@@ -679,14 +679,16 @@ class _PaymentConfirmationScreen extends State<PaymentConfirmationScreen> {
         'description': 'QR Payment to $receiverUserName',
         'note': note.isNotEmpty ? note : null,
         'recipient': receiverUserName,
-        'recepientId': receiverUserId,
+        'recipientId':
+            receiverUserId,
         'timestamp': timestamp,
         'category': 'QR Payment',
       },
     );
-    //Recevier's transaction record
+
+    //Receiver's transaction record
     batch.set(
-      firestore.collection('transaction').doc(TransactionId + ' receiver'),
+      firestore.collection('transaction').doc('${TransactionId}_receiver'),
       {
         'userId': receiverUserId,
         'type': 'credit',
