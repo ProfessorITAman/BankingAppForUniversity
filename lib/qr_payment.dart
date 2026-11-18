@@ -5,6 +5,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'bottom_nav_bar.dart';
 import 'dart:convert';
+import 'transaction_receipt.dart';
 
 // 2 Design Constants
 const Color primaryblue = Color(0xFF0F172A);
@@ -613,7 +614,21 @@ class _PaymentConfirmationScreen extends State<PaymentConfirmationScreen> {
       );
 
       //Return true to indiate success
-      Navigator.pop(context, true);
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => TransactionReceiptPage(
+            transactionId: 'TXN${DateTime.now().millisecondsSinceEpoch}_sender',
+            type: 'debit',
+            description: 'QR Payment to ${widget.receiverUserName}',
+            category: 'QR Payment',
+            amount: amount,
+            timestamp: Timestamp.now(),
+            note: _noteController.text.isNotEmpty ? _noteController.text : null,
+            recipient: widget.receiverUserName,
+          ),
+        ),
+      );
     } catch (e) {
       setState(() {
         _isProcessing = false;
@@ -679,8 +694,7 @@ class _PaymentConfirmationScreen extends State<PaymentConfirmationScreen> {
         'description': 'QR Payment to $receiverUserName',
         'note': note.isNotEmpty ? note : null,
         'recipient': receiverUserName,
-        'recipientId':
-            receiverUserId,
+        'recipientId': receiverUserId,
         'timestamp': timestamp,
         'category': 'QR Payment',
       },

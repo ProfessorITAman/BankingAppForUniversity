@@ -66,5 +66,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryAddUsageDescripiton</key>
+	<string>We need access to save and share your receipt</string>
+	<key>NSPhotoLibraryUsageDescripiton</key>
+	<string>We need access to your photo library to share receipt</string>
+
 </dict>
 </plist>
