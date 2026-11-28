@@ -115,7 +115,7 @@ class _AccountPageContent extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           const Text(
-            'My account',
+            'My Account',
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -261,7 +261,7 @@ class _AccountPageContent extends StatelessWidget {
                   child: Container(
                     height: 8,
                     decoration: BoxDecoration(
-                      color: primaryblue,
+                      color: secondaryblue,
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
@@ -273,13 +273,9 @@ class _AccountPageContent extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              _buildSpendingCategory(primaryblue, 'Subscription', '\$8,221.00'),
               _buildSpendingCategory(
-                Colors.black87,
-                'Subscription',
-                '\$8,221.00',
-              ),
-              _buildSpendingCategory(
-                primaryblue,
+                secondaryblue,
                 'Friend & Family',
                 '\$4,300.00',
               ),
@@ -364,7 +360,7 @@ class _AccountPageContent extends StatelessWidget {
                             'Invite your friends to managing\ntheir finances and get',
                       ),
                       TextSpan(
-                        text: '\$100',
+                        text: ' \$100',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
