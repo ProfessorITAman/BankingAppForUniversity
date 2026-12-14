@@ -33,5 +33,5 @@
 
 1. Клонируйте репозиторий:
    ```bash
-   git clone [https://github.com/ProfessorITAman/BankingAppForUniversity.git](https://github.com/ProfessorITAman/BankingAppForUniversity.git)
+   git clone https://github.com/ProfessorITAman/BankingAppForUniversity.git
    cd BankingAppForUniversity
