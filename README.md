@@ -1,17 +1,37 @@
-# flutte_bank_app
+# BankingAppForUniversity
 
-A new Flutter project.
+Мобильное банковское приложение на **Flutter** и **Dart** с использованием **Firebase Authentication** и **Cloud Firestore**. Включает авторизацию, банковский дашборд, оплату по QR-коду, историю транзакций и электронные чеки.
 
-## Getting Started
+## Основные возможности
 
-This project is a starting point for a Flutter application.
+- **Аутентификация через Firebase:** регистрация, вход и управление пользовательской сессией через Firebase Auth.
+- **Банковский дашборд:** главный экран со сводкой по балансу и нижняя навигационная панель для быстрого перехода между разделами.
+- **QR-платежи:** генерация и сканирование QR-кодов для проведения переводов и оплаты.
+- **История транзакций:** просмотр списка операций из Cloud Firestore с фильтрацией и переходом к деталям платежа.
+- **Электронные чеки:** экран цифрового чека с реквизитами проведенной операции (`Reference Number`, тип операции, категория, отправитель/получатель, описание и примечание).
 
-A few resources to get you started if this is your first Flutter project:
+## Технологический стек
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Фреймворк и язык:** Flutter, Dart
+- **Бэкенд и конфигурация:** Firebase Authentication, Cloud Firestore, FlutterFire CLI (`firebase.json`)
+- **Контроль версий:** Git, GitHub
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Структура проекта
+
+Файлы в каталоге `lib/`:
+
+- `main.dart` — точка входа, инициализация Firebase и маршрутизация.
+- `firebase_options.dart` — конфигурация подключения к Firebase.
+- `auth_screen.dart` — экран регистрации и входа в аккаунт.
+- `bottom_nav_bar.dart` — нижняя панель навигации между основными экранами.
+- `home_screen.dart` — банковский дашборд и сводка операций.
+- `qr_payment.dart` — интерфейс и логика генерации и сканирования QR-кодов.
+- `transaction_page.dart` — экран истории транзакций и фильтрации.
+- `transaction_receipt.dart` — экран электронного чека по операции.
+
+## Запуск проекта локально
+
+1. Клонируйте репозиторий:
+   ```bash
+   git clone https://github.com/ProfessorITAman/BankingAppForUniversity.git
+   cd BankingAppForUniversity
