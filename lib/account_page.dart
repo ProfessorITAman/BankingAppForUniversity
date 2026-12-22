@@ -423,7 +423,9 @@ class _AccountPageContent extends StatelessWidget {
             icon: Icons.security_outlined,
             iconColor: primaryblue,
             title: 'Security Settings',
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, '/security');
+            },
           ),
           _buildDivider(),
           _buildMenuItem(
