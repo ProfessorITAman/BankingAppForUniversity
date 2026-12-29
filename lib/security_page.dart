@@ -91,7 +91,9 @@ class _SecurityPageState extends State<SecurityPage> {
             subtitle:
                 'Update your current password to ensure\nyour account remains secure',
             hasSwitch: false,
-            onTap: () {},
+            onTap: () {
+              Navigator.pushNamed(context, '/change_password');
+            },
           ),
           _buildDivider(),
           _buildSecurityItem(

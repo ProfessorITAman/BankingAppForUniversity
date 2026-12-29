@@ -5,6 +5,7 @@ import 'qr_payment.dart';
 import 'account_page.dart';
 import 'transaction_page.dart';
 import 'security_page.dart';
+import 'change_password_page.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'firebase_options.dart';
@@ -33,6 +34,7 @@ class MyApp extends StatelessWidget {
         '/transactions': (context) => const TranscationPage(),
         '/account': (context) => const AccountPage(),
         '/security': (context) => const SecurityPage(),
+        '/change_password': (context) => const ChangePasswordPage(),
       },
     );
   }
